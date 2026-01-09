@@ -1,0 +1,2 @@
+export { MouseParallax } from './MouseParallax'
+

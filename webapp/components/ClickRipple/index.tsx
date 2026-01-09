@@ -1,0 +1,2 @@
+export { ClickRipple } from './ClickRipple'
+
