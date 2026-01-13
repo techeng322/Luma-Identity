@@ -20,14 +20,22 @@ def get_chats(user):
     db = SessionLocal()
     try:
         chats = get_user_chats(db, user.id)
-        return jsonify([{
-            'id': chat.id,
-            'created_at': chat.created_at.isoformat(),
-            'updated_at': chat.updated_at.isoformat() if chat.updated_at else chat.created_at.isoformat(),
-            'last_message': getattr(chat, 'last_message', None),
-            'unread_count': getattr(chat, 'unread_count', 0),
-            'other_participant': getattr(chat, 'other_participant', None)
-        } for chat in chats])
+        result = []
+        for chat in chats:
+            chat_data = {
+                'id': chat.id,
+                'created_at': chat.created_at.isoformat(),
+                'updated_at': chat.updated_at.isoformat() if chat.updated_at else chat.created_at.isoformat(),
+                'last_message': getattr(chat, 'last_message', None),
+                'unread_count': getattr(chat, 'unread_count', 0),
+                'other_participant': getattr(chat, 'other_participant', None)
+            }
+            result.append(chat_data)
+        return jsonify(result)
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        return jsonify({'error': str(e)}), 500
     finally:
         db.close()
 
@@ -84,15 +92,25 @@ def get_messages(chat_id, user):
     db = SessionLocal()
     try:
         messages = get_chat_messages(db, chat_id, user.id)
-        return jsonify([{
-            'id': msg.id,
-            'chat_id': msg.chat_id,
-            'sender_id': msg.sender_id,
-            'content': msg.content,
-            'status': msg.status.value,
-            'is_read': getattr(msg, 'is_read', False),
-            'created_at': msg.created_at.isoformat()
-        } for msg in reversed(messages)])
+        result = []
+        for msg in reversed(messages):
+            message_data = {
+                'id': msg.id,
+                'chat_id': msg.chat_id,
+                'sender_id': msg.sender_id,
+                'content': msg.content,
+                'status': msg.status.value,
+                'is_read': getattr(msg, 'is_read', False),
+                'created_at': msg.created_at.isoformat()
+            }
+            # Add file info if present
+            if msg.file_url:
+                message_data['file_url'] = msg.file_url
+                message_data['file_name'] = msg.file_name
+                message_data['file_type'] = msg.file_type
+                message_data['file_size'] = msg.file_size
+            result.append(message_data)
+        return jsonify(result)
     except ValueError as e:
         return jsonify({'error': str(e)}), 404
     finally:

@@ -16,6 +16,7 @@ interface MessageInputProps {
 export function MessageInput({ chatId }: MessageInputProps) {
   const [content, setContent] = useState('')
   const [sending, setSending] = useState(false)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const { addMessage, getMessages } = useMessageStore()
   const { draft, drafts, loading: generatingDraft, requestDraft, clearDraft } = useTwinDraft()
   
@@ -122,10 +123,12 @@ export function MessageInput({ chatId }: MessageInputProps) {
       const response = await sendMessage({ 
         chat_id: chatId, 
         content,
+        file: selectedFile || undefined,
         behavioral_signals: behavioralSignals
       })
       addMessage(chatId, response.message)
       setContent('')
+      setSelectedFile(null)
       
       // Update last message time for next response time calculation
       lastIncomingMessageTimeRef.current = Date.now()
@@ -191,6 +194,8 @@ export function MessageInput({ chatId }: MessageInputProps) {
         sending={sending}
         onContentChange={setContent}
         onSubmit={handleSubmit}
+        onFileSelect={setSelectedFile}
+        selectedFile={selectedFile}
       />
     </div>
   )

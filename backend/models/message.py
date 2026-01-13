@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, DateTime, ForeignKey, Enum
+from sqlalchemy import Column, String, DateTime, ForeignKey, Enum, Integer
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from database import Base
@@ -21,6 +21,12 @@ class Message(Base):
     content = Column(String, nullable=False)
     status = Column(Enum(MessageStatus), default=MessageStatus.SENT)
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    
+    # File attachment fields
+    file_url = Column(String, nullable=True)
+    file_name = Column(String, nullable=True)
+    file_type = Column(String, nullable=True)
+    file_size = Column(Integer, nullable=True)  # Size in bytes
     
     chat = relationship('Chat', back_populates='messages')
     sender = relationship('User', back_populates='sent_messages')

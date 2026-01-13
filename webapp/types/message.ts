@@ -6,6 +6,10 @@ export interface Message {
   created_at: string
   status: MessageStatus
   is_read?: boolean
+  file_url?: string
+  file_name?: string
+  file_type?: string
+  file_size?: number
 }
 
 export type MessageStatus = 'sent' | 'delivered' | 'read'
@@ -13,6 +17,7 @@ export type MessageStatus = 'sent' | 'delivered' | 'read'
 export interface SendMessageRequest {
   chat_id: string
   content: string
+  file?: File
   behavioral_signals?: {
     character_count?: number
     token_estimate?: number

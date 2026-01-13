@@ -6,11 +6,13 @@ from models.message import Message, MessageStatus
 
 
 def get_user_chats(db: Session, user_id: str):
-    participant_chats = db.query(ChatParticipant.chat_id).filter(
+    # Use join to get chats where user is a participant
+    chats = db.query(Chat).join(
+        ChatParticipant,
+        Chat.id == ChatParticipant.chat_id
+    ).filter(
         ChatParticipant.user_id == user_id
-    ).subquery()
-    
-    chats = db.query(Chat).filter(Chat.id.in_(participant_chats)).all()
+    ).distinct().all()
     
     for chat in chats:
         # Get the other participant's information
@@ -42,10 +44,15 @@ def get_user_chats(db: Session, user_id: str):
         if last_message:
             chat.last_message = {
                 'id': last_message.id,
-                'content': last_message.content,
+                'content': last_message.content or '',
                 'created_at': last_message.created_at.isoformat(),
                 'sender_id': last_message.sender_id
             }
+            # Add file info if present
+            if last_message.file_url:
+                chat.last_message['file_url'] = last_message.file_url
+                chat.last_message['file_name'] = last_message.file_name
+                chat.last_message['file_type'] = last_message.file_type
         
         # Calculate unread count
         participant = db.query(ChatParticipant).filter(
