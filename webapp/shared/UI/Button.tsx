@@ -5,7 +5,7 @@ import clsx from 'clsx'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode
-  variant?: 'primary' | 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'none'
   size?: 'sm' | 'md' | 'lg'
 }
 
@@ -17,12 +17,13 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    'font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 disabled:opacity-50 disabled:cursor-not-allowed'
+    'font-medium rounded-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed'
   const variants = {
     primary:
-      'bg-gradient-to-r from-cyan-500 to-blue-500 text-white hover:from-cyan-400 hover:to-blue-400 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30',
-    secondary: 'bg-neutral-800/80 text-white hover:bg-neutral-700/80 border border-neutral-700 hover:border-neutral-600',
-    ghost: 'text-neutral-300 hover:text-white hover:bg-neutral-800/50',
+      'bg-white text-blue-600 border border-gray-300 hover:bg-gray-50 hover:border-blue-500 shadow-sm hover:shadow-md',
+    secondary: 'bg-blue-600 text-white border border-blue-600 hover:bg-blue-700 hover:border-blue-700 shadow-sm hover:shadow-md',
+    ghost: 'text-gray-700 hover:text-blue-600 hover:bg-gray-100/50',
+    none: '',
   }
   const sizes = {
     sm: 'px-3 py-1.5 text-sm',

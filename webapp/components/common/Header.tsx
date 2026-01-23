@@ -1,7 +1,7 @@
 'use client'
 
 import { useAuthStore } from '@/store/auth-store'
-import { Button } from '@/shared/UI'
+import { Button, Avatar } from '@/shared/UI'
 import { logout } from '@/lib/api/auth'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -18,10 +18,10 @@ export function Header() {
   }
 
   return (
-    <header className="h-16 bg-neutral-900/50 backdrop-blur-sm border-b border-neutral-800/50 px-6 flex items-center justify-between">
+    <header className="h-16 bg-white backdrop-blur-sm border-b border-gray-200 px-6 flex items-center justify-between shadow-sm">
       <Link href="/" className="cursor-pointer hover:opacity-80 transition-opacity">
         <Image 
-          src="/logo_dark.svg" 
+          src="/logo_white.svg" 
           alt="Luma Identity" 
           width={120} 
           height={32} 
@@ -29,7 +29,17 @@ export function Header() {
         />
       </Link>
       <div className="flex items-center gap-4">
-        <span className="text-neutral-300 text-sm">{user?.display_name}</span>
+        <Link 
+          href="/app/settings" 
+          className="flex items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
+        >
+          <Avatar
+            src={user?.avatar || undefined}
+            name={user?.display_name || ''}
+            size={36}
+          />
+          <span className="text-gray-200 text-sm">{user?.display_name}</span>
+        </Link>
         <Button variant="ghost" size="sm" onClick={handleLogout} className="text-sm">
           Logout
         </Button>

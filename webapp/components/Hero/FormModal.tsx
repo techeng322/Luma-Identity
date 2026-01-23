@@ -10,16 +10,16 @@ interface FormModalProps {
 export function FormModal({ children, onClose }: FormModalProps) {
   return (
     <div
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in"
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in"
       onClick={onClose}
     >
       <div
-        className="bg-neutral-900 border border-cyan-500/20 rounded-2xl max-w-md w-full p-8 shadow-2xl shadow-cyan-500/10"
+        className="bg-white border border-gray-300 rounded-2xl max-w-md w-full p-8 shadow-2xl shadow-blue-500/10"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           onClick={onClose}
-          className="float-right text-neutral-400 hover:text-cyan-400 text-2xl leading-none transition-colors"
+          className="float-right text-gray-400 hover:text-blue-600 text-2xl leading-none transition-colors"
         >
           ×
         </button>

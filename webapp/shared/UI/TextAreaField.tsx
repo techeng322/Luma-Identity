@@ -13,13 +13,13 @@ export function TextAreaField({
 }: TextAreaFieldProps) {
   return (
     <div>
-      <label className="block mb-2 text-sm font-medium text-neutral-300">{label}</label>
+      <label className="block mb-2 text-sm font-medium text-gray-700">{label}</label>
       <textarea
         name={name}
         value={value}
         onChange={(e) => onChange(name, e.target.value)}
         rows={3}
-        className="w-full px-4 py-3 bg-neutral-800 border border-neutral-700 rounded-lg focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 transition-colors text-white placeholder:text-neutral-500 resize-none"
+        className="w-full px-4 py-3 bg-gray-100/80 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 transition-colors text-gray-900 placeholder:text-gray-400 resize-none hover:border-gray-400"
       />
     </div>
   )

@@ -24,7 +24,7 @@ export function useAuth() {
     }
   }
 
-  const handleRegister = async (data: RegisterData) => {
+  const handleRegister = async (data: RegisterData & { avatarFile?: File }) => {
     setLoading(true)
     setError(null)
     try {
@@ -32,7 +32,7 @@ export function useAuth() {
       setUser(response.user)
       router.push('/app/onboarding')
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Registration failed')
+      setError(err.response?.data?.error || err.response?.data?.message || 'Registration failed')
     } finally {
       setLoading(false)
     }

@@ -67,10 +67,10 @@ export function DraftPreview({ drafts }: DraftPreviewProps) {
           return (
             <div
               key={index}
-              className="p-4 bg-neutral-900/50 rounded-lg border border-neutral-800/50 hover:border-cyan-500/30 hover:bg-neutral-900/70 transition-all card-hover"
+              className="p-4 bg-white rounded-lg border border-neutral-800/50 hover:border-cyan-500/30 hover:bg-neutral-900/70 transition-all card-hover"
             >
               <div className="flex items-start justify-between mb-2">
-                <span className="text-xs text-neutral-400">
+                <span className="text-xs text-neutral-700">
                   {formatDate(draft.created_at)}
                 </span>
                 <div className="flex items-center gap-2">
@@ -84,7 +84,7 @@ export function DraftPreview({ drafts }: DraftPreviewProps) {
                   }`} />
                 </div>
               </div>
-              <p className="text-sm text-neutral-200 mb-2 line-clamp-2">{draft.draft_text}</p>
+              <p className="text-sm text-neutral-600 mb-2 line-clamp-2">{draft.draft_text}</p>
               {draft.reasoning && (
                 <p className="text-xs text-neutral-500 italic border-l-2 border-cyan-500/30 pl-2">
                   {draft.reasoning}

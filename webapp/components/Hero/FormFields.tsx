@@ -29,7 +29,7 @@ export function FormFields({ onSubmit, isSubmitting }: FormFieldsProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Early Access</h2>
+      <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Early Access</h2>
       <InputField label="Email *" name="email" type="email" value={state.email} onChange={handleInputChange} error={errors.email} />
       <InputField label="Name or Nickname *" name="name" value={state.name} onChange={handleInputChange} error={errors.name} />
       <InputField label="Role or Interest" name="role" value={state.role} onChange={handleInputChange} placeholder="e.g., trader, developer, creator, investor" />

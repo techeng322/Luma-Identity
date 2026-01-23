@@ -11,17 +11,19 @@ import { ClickRipple } from '@/components/ClickRipple'
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col overflow-x-hidden relative bg-[#0a0a0a]">
-      <AnimatedBackground />
+    <main className="min-h-screen flex flex-col overflow-x-hidden relative">
+      {/* <AnimatedBackground /> */}
       <Cursor />
       <ClickRipple />
       <Header />
-      <Hero />
-      <Features />
-      <HowItWorks />
-      <Benefits />
-      <CTA />
-      <BottomSection />
+      <div>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <Benefits />
+        <CTA />
+        <BottomSection />
+      </div>
     </main>
   )
 }

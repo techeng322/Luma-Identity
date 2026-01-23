@@ -1,8 +1,11 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, request, jsonify, send_from_directory
 from database import SessionLocal
 from middleware.auth import require_auth
 from models.user import User
+from utils.file_upload import save_avatar_file
+from utils.avatar import get_initials, generate_avatar_svg
 from sqlalchemy import or_, func, and_
+import os
 
 users_bp = Blueprint('users', __name__, url_prefix='/api/users')
 
@@ -23,11 +26,23 @@ def get_me(user):
 @users_bp.route('/me', methods=['PATCH'])
 @require_auth
 def update_me(user):
-    data = request.json
     db = SessionLocal()
     
     try:
-        if not data:
+        # Handle both JSON and multipart/form-data
+        if request.is_json:
+            data = request.json
+            avatar_file = None
+        else:
+            # Handle multipart/form-data
+            data = {}
+            if 'display_name' in request.form:
+                data['display_name'] = request.form['display_name']
+            if 'phone_number' in request.form:
+                data['phone_number'] = request.form['phone_number']
+            avatar_file = request.files.get('avatar')
+        
+        if not data and not avatar_file:
             return jsonify({'error': 'No data provided'}), 400
         
         db_user = db.query(User).filter(User.id == user.id).first()
@@ -38,14 +53,30 @@ def update_me(user):
             if not data['display_name'] or not data['display_name'].strip():
                 return jsonify({'error': 'Display name cannot be empty'}), 400
             db_user.display_name = data['display_name'].strip()
+            # Regenerate initials avatar if display name changed and no custom avatar
+            if not db_user.avatar or db_user.avatar.startswith('data:image/svg+xml'):
+                initials = get_initials(db_user.display_name)
+                db_user.avatar = generate_avatar_svg(initials)
         
         if 'phone_number' in data:
             # Allow None/null or empty string to clear phone number
             phone_number = data['phone_number']
             db_user.phone_number = phone_number if phone_number and phone_number.strip() else None
         
-        if 'avatar' in data:
-            db_user.avatar = data['avatar']
+        # Handle avatar file upload
+        if avatar_file:
+            avatar_url, error = save_avatar_file(avatar_file, user.id)
+            if error:
+                return jsonify({'error': error}), 400
+            db_user.avatar = avatar_url
+        elif 'avatar' in data:
+            # Allow setting avatar URL directly (or clearing it to regenerate initials)
+            if data['avatar'] is None or data['avatar'] == '':
+                # Generate initials avatar
+                initials = get_initials(db_user.display_name)
+                db_user.avatar = generate_avatar_svg(initials)
+            else:
+                db_user.avatar = data['avatar']
         
         db.commit()
         db.refresh(db_user)
@@ -63,6 +94,28 @@ def update_me(user):
         return jsonify({'error': str(e)}), 500
     finally:
         db.close()
+
+
+@users_bp.route('/avatar/<path:file_path>', methods=['GET'])
+@require_auth
+def serve_avatar(file_path, user):
+    """Serve user avatar files"""
+    # Security: Only allow users to access avatars
+    # file_path format: user_id/avatar/filename
+    parts = file_path.split('/')
+    if len(parts) < 3 or parts[1] != 'avatar':
+        return jsonify({'error': 'Invalid avatar path'}), 400
+    
+    file_user_id = parts[0]
+    # Users can view any avatar (for now - could restrict to contacts only)
+    
+    directory = os.path.join('uploads', file_user_id, 'avatar')
+    file_name = parts[-1]
+    
+    try:
+        return send_from_directory(directory, file_name)
+    except Exception as e:
+        return jsonify({'error': 'Avatar not found'}), 404
 
 
 @users_bp.route('/search', methods=['GET'])

@@ -44,14 +44,14 @@ export function PatternList({ patterns }: PatternListProps) {
         {patterns.map((pattern, index) => (
           <li
             key={pattern.id}
-            className="text-neutral-200 text-sm p-4 bg-neutral-900/50 rounded-lg border border-neutral-800/50 hover:border-cyan-500/30 hover:bg-neutral-900/70 transition-all card-hover"
+            className="text-neutral-200 text-sm p-4 bg-white rounded-lg border border-neutral-800/50 hover:border-cyan-500/30 hover:bg-neutral-900/70 transition-all card-hover"
           >
             <div className="flex items-start gap-3">
               <div className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 flex items-center justify-center mt-0.5">
                 <span className="text-xs text-cyan-400 font-semibold">{index + 1}</span>
               </div>
               <div className="flex-1">
-                <p className="text-neutral-200">{pattern.pattern}</p>
+                <p className="text-neutral-800">{pattern.pattern}</p>
                 {pattern.created_at && (
                   <p className="text-xs text-neutral-500 mt-1">
                     Learned {new Date(pattern.created_at).toLocaleDateString()}

@@ -12,9 +12,9 @@ export default function ChatPage({ params }: { params: { id: string } }) {
   return (
     <>
       <div className="h-full flex overflow-hidden">
-        <div className="w-80 border-r border-neutral-700 flex flex-col h-full">
-          <div className="p-4 border-b border-neutral-700 flex items-center justify-between flex-shrink-0">
-            <h2 className="text-lg font-semibold">Chats</h2>
+        <div className="w-80 border-r border-gray-200 flex flex-col h-full bg-gray-50">
+          <div className="p-4 border-b border-gray-200 flex items-center justify-between flex-shrink-0 bg-white">
+            <h2 className="text-lg font-semibold gradient-text">Chats</h2>
             <Button
               onClick={() => setIsModalOpen(true)}
               className="text-xs"

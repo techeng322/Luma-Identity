@@ -13,13 +13,13 @@ function OnboardingContent() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-[#0a0a0a]">
+    <div className="min-h-screen flex items-center justify-center px-4 bg-gray-50">
       <div className="max-w-2xl w-full space-y-8">
         <div className="text-center space-y-2">
           <h1 className="text-5xl font-bold gradient-text tracking-tight">
             Welcome to Luma Identity
           </h1>
-          <p className="text-neutral-400 text-lg">
+          <p className="text-gray-600 text-lg">
             Your digital twin is ready to learn
           </p>
         </div>
@@ -33,7 +33,7 @@ function OnboardingContent() {
               </div>
               <h2 className="text-xl font-semibold gradient-text">How It Works</h2>
             </div>
-            <p className="text-neutral-300 leading-relaxed pl-13">
+            <p className="text-gray-700 leading-relaxed pl-13">
               Luma Identity observes how you communicate and gradually forms a
               digital replica of your behavior, language, and decision-making
               patterns.
@@ -48,7 +48,7 @@ function OnboardingContent() {
               </div>
               <h2 className="text-xl font-semibold gradient-text">You're in Control</h2>
             </div>
-            <p className="text-neutral-300 leading-relaxed pl-13">
+            <p className="text-gray-700 leading-relaxed pl-13">
               This replica does not act independently. It proposes draft
               responses that reflect how you would reply, always requiring
               explicit confirmation.
@@ -63,7 +63,7 @@ function OnboardingContent() {
               </div>
               <h2 className="text-xl font-semibold gradient-text">Draft Mode Only</h2>
             </div>
-            <p className="text-neutral-300 leading-relaxed pl-13">
+            <p className="text-gray-700 leading-relaxed pl-13">
               All suggestions are drafts that you can accept, edit, or reject.
               Nothing is sent automatically.
             </p>

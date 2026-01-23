@@ -19,7 +19,7 @@ export function Sidebar() {
   const totalUnread = chats.reduce((sum, chat) => sum + (chat.unread_count || 0), 0)
 
   return (
-    <aside className="w-64 bg-neutral-900/30 border-r border-neutral-800/50 p-4 backdrop-blur-sm">
+    <aside className="w-64 bg-gray-50 border-r border-gray-200 p-4 backdrop-blur-sm">
       <nav className="space-y-1">
         {navItems.map((item) => (
           <Link
@@ -28,8 +28,8 @@ export function Sidebar() {
             className={clsx(
               'block px-4 py-3 rounded-lg transition-all duration-200 relative',
               pathname === item.href || pathname.startsWith(item.href + '/')
-                ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/20 text-cyan-400 border border-cyan-500/30'
-                : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
+                ? 'bg-gradient-to-r from-blue-500/10 to-cyan-500/10 text-blue-600 border border-blue-300/50'
+                : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
             )}
           >
             <span className="flex items-center justify-between">

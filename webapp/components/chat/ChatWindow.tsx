@@ -7,7 +7,7 @@ import { getChatMessages } from '@/lib/api/chats'
 import { markChatAsRead } from '@/lib/api/messages'
 import { MessageBubble } from './MessageBubble'
 import { MessageInput } from './MessageInput'
-import { LoadingSpinner } from '@/shared/UI'
+import { LoadingSpinner, Avatar } from '@/shared/UI'
 
 interface ChatWindowProps {
   chatId: string
@@ -120,17 +120,27 @@ export function ChatWindow({ chatId }: ChatWindowProps) {
   return (
     <div className="h-full flex flex-col overflow-hidden">
       {/* Chat Header */}
-      <div className="px-6 py-4 border-b border-neutral-800/50 bg-neutral-900/50 backdrop-blur-sm flex-shrink-0">
+      <div className="px-6 py-4 border-b border-gray-200 bg-white backdrop-blur-sm flex-shrink-0 shadow-sm">
+        <div className="flex items-center gap-3">
+          <Avatar
+            src={currentChat?.other_participant?.avatar || undefined}
+            name={participantName}
+            size={40}
+            className="flex-shrink-0"
+          />
+          <div className="flex-1 min-w-0">
         <h2 className="text-lg font-semibold gradient-text">{participantName}</h2>
         {currentChat?.other_participant?.email && (
-          <p className="text-sm text-neutral-400 mt-1">{currentChat.other_participant.email}</p>
+              <p className="text-sm text-gray-500 mt-0.5">{currentChat.other_participant.email}</p>
         )}
+          </div>
+        </div>
       </div>
       
       {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto p-6 min-h-0 bg-neutral-950/30">
+      <div className="flex-1 overflow-y-auto p-6 min-h-0 bg-gray-50">
         {chatMessages.length === 0 ? (
-          <div className="flex items-center justify-center h-full text-neutral-500">
+          <div className="flex items-center justify-center h-full text-gray-500">
             <div className="text-center space-y-2">
               <p className="text-lg">No messages yet</p>
               <p className="text-sm">Start the conversation!</p>

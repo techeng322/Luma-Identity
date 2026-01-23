@@ -75,10 +75,10 @@ export function MessageBubble({ message }: MessageBubbleProps) {
     >
       <div
         className={clsx(
-          'max-w-xs lg:max-w-md px-4 py-3 rounded-xl shadow-lg',
+          'max-w-xs lg:max-w-md px-4 py-3 rounded-xl shadow-md',
           isOwn
             ? 'bg-gradient-to-r from-cyan-500 to-blue-500 text-white'
-            : 'bg-neutral-900/80 border border-neutral-800/50 text-neutral-100'
+            : 'bg-white border border-gray-200 text-gray-900'
         )}
       >
         {message.file_url && fileUrl && (
@@ -107,7 +107,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
                   'flex items-center gap-3 p-3 rounded-lg border-2 border-dashed transition-all hover:opacity-80',
                   isOwn
                     ? 'bg-white/10 border-white/30'
-                    : 'bg-neutral-800/50 border-neutral-700/50'
+                    : 'bg-gray-50 border-gray-300'
                 )}
               >
                 <div className="flex-shrink-0">
@@ -136,7 +136,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         <div
           className={clsx(
             'text-xs mt-1 flex items-center justify-end',
-            isOwn ? 'text-cyan-100' : 'text-neutral-400'
+            isOwn ? 'text-cyan-100' : 'text-gray-500'
           )}
         >
           <span>{formatMessageTime(message.created_at)}</span>

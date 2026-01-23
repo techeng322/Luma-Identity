@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { Button, InputField } from '@/shared/UI'
+import { Button, InputField, Avatar } from '@/shared/UI'
 import { createChat, getChats } from '@/lib/api/chats'
 import { searchUsers, type SearchUserResult } from '@/lib/api/users'
 import { useChatStore } from '@/store/chat-store'
@@ -98,7 +98,7 @@ export function NewChatModal({ isOpen, onClose }: NewChatModalProps) {
 
   return (
     <div
-      className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={onClose}
     >
       <div
@@ -110,7 +110,7 @@ export function NewChatModal({ isOpen, onClose }: NewChatModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="text-neutral-400 hover:text-white transition-colors p-1 rounded hover:bg-neutral-700"
+            className="text-gray-500 hover:text-gray-900 transition-colors p-1 rounded hover:bg-gray-100"
             aria-label="Close modal"
           >
             <svg
@@ -142,7 +142,7 @@ export function NewChatModal({ isOpen, onClose }: NewChatModalProps) {
                 autoFocus
               />
               {searching && (
-                <div className="absolute right-3 top-10 text-neutral-400 text-sm">
+                <div className="absolute right-3 top-10 text-gray-500 text-sm">
                   Searching...
                 </div>
               )}
@@ -160,28 +160,36 @@ export function NewChatModal({ isOpen, onClose }: NewChatModalProps) {
                       key={user.id}
                       type="button"
                       onClick={() => handleUserSelect(user)}
-                      className="w-full text-left p-4 rounded-lg bg-neutral-900/50 border border-neutral-800/50 hover:border-cyan-500/30 hover:bg-neutral-900/70 transition-all"
+                      className="w-full text-left p-4 rounded-lg bg-gray-50 border border-gray-200 hover:border-blue-400 hover:bg-gray-100 transition-all flex items-center gap-3"
                     >
-                      <div className="font-medium text-white">{user.display_name}</div>
-                      <div className="text-sm text-neutral-400">{user.email}</div>
-                      {user.phone_number && (
-                        <div className="text-sm text-neutral-400">{user.phone_number}</div>
-                      )}
+                      <Avatar
+                        src={user.avatar || undefined}
+                        name={user.display_name}
+                        size={40}
+                        className="flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="font-medium text-gray-900">{user.display_name}</div>
+                        <div className="text-sm text-gray-600">{user.email}</div>
+                        {user.phone_number && (
+                          <div className="text-sm text-gray-600">{user.phone_number}</div>
+                        )}
+                      </div>
                     </button>
                   ))}
                 </div>
               ) : searchQuery.trim().length >= 2 && !searching ? (
-                <p className="text-neutral-400 text-sm text-center py-4">
+                <p className="text-gray-500 text-sm text-center py-4">
                   No users found
                 </p>
               ) : searchQuery.trim().length < 2 ? (
-                <p className="text-neutral-400 text-sm text-center py-4">
+                <p className="text-gray-500 text-sm text-center py-4">
                   Type at least 2 characters to search
                 </p>
               ) : null}
             </div>
 
-            <div className="flex gap-3 justify-end pt-4 border-t border-neutral-700">
+            <div className="flex gap-3 justify-end pt-4 border-t border-gray-200">
               <Button
                 type="button"
                 variant="secondary"
@@ -194,13 +202,23 @@ export function NewChatModal({ isOpen, onClose }: NewChatModalProps) {
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="p-4 bg-neutral-900/50 border border-neutral-800/50 rounded-lg">
-              <div className="font-medium text-cyan-400 mb-2 text-sm">Selected User:</div>
-              <div className="text-white font-medium">{selectedUser.display_name}</div>
-              <div className="text-sm text-neutral-400">{selectedUser.email}</div>
-              {selectedUser.phone_number && (
-                <div className="text-sm text-neutral-400">{selectedUser.phone_number}</div>
-              )}
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="font-medium text-blue-600 mb-3 text-sm">Selected User:</div>
+              <div className="flex items-center gap-3">
+                <Avatar
+                  src={selectedUser.avatar || undefined}
+                  name={selectedUser.display_name}
+                  size={48}
+                  className="flex-shrink-0"
+                />
+                <div className="flex-1 min-w-0">
+                  <div className="text-gray-900 font-medium">{selectedUser.display_name}</div>
+                  <div className="text-sm text-gray-600">{selectedUser.email}</div>
+                  {selectedUser.phone_number && (
+                    <div className="text-sm text-gray-600">{selectedUser.phone_number}</div>
+                  )}
+                </div>
+              </div>
             </div>
 
             {error && (

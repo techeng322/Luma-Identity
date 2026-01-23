@@ -13,11 +13,11 @@ function ProtectedLayoutContent({
   useWebSocket()
 
   return (
-    <div className="h-screen flex flex-col bg-[#0a0a0a]">
+    <div className="h-screen flex flex-col bg-gray-50">
       <Header />
-      <div className="flex flex-1 overflow-hidden border-t border-neutral-800/50">
+      <div className="flex flex-1 overflow-hidden border-t border-gray-200">
         <Sidebar />
-        <main className="flex-1 overflow-hidden bg-neutral-950/50">{children}</main>
+        <main className="flex-1 overflow-hidden bg-white">{children}</main>
       </div>
     </div>
   )

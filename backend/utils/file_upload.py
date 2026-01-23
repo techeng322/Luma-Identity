@@ -7,6 +7,12 @@ from typing import Optional, Tuple
 # Maximum file size: 3MB
 MAX_FILE_SIZE = 3 * 1024 * 1024  # 3MB in bytes
 
+# Maximum avatar size: 2MB
+MAX_AVATAR_SIZE = 2 * 1024 * 1024  # 2MB in bytes
+
+# Allowed image extensions for avatars
+ALLOWED_AVATAR_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+
 # Allowed file extensions (you can expand this list)
 ALLOWED_EXTENSIONS = {
     'image': {'png', 'jpg', 'jpeg', 'gif', 'webp'},
@@ -100,4 +106,46 @@ def get_file_info(file) -> Tuple[Optional[str], Optional[int], Optional[str]]:
     file_type = get_file_category(file_name)
     
     return file_name, file_size, file_type
+
+
+def save_avatar_file(file, user_id: str) -> Tuple[Optional[str], Optional[str]]:
+    """
+    Save uploaded avatar file and return (file_url, error_message)
+    Returns (None, error_message) on error, (file_url, None) on success
+    Avatar files are stored in uploads/user_id/avatar/
+    """
+    if not file or file.filename == '':
+        return None, 'No file provided'
+    
+    # Check if it's an image file
+    file_ext = file.filename.rsplit('.', 1)[1].lower() if '.' in file.filename else ''
+    if file_ext not in ALLOWED_AVATAR_EXTENSIONS:
+        return None, 'Only image files are allowed for avatars (png, jpg, jpeg, gif, webp)'
+    
+    # Check file size
+    file.seek(0, os.SEEK_END)
+    file_size = file.tell()
+    file.seek(0)
+    
+    if file_size > MAX_AVATAR_SIZE:
+        max_size_mb = MAX_AVATAR_SIZE / (1024 * 1024)
+        return None, f'Avatar size exceeds maximum allowed size of {max_size_mb}MB'
+    
+    # Create uploads directory structure: uploads/user_id/avatar/
+    upload_dir = os.path.join('uploads', user_id, 'avatar')
+    os.makedirs(upload_dir, exist_ok=True)
+    
+    # Generate unique filename
+    unique_filename = f"{uuid.uuid4()}.{file_ext}"
+    secure_name = secure_filename(unique_filename)
+    
+    file_path = os.path.join(upload_dir, secure_name)
+    
+    try:
+        file.save(file_path)
+        # Return path relative to uploads directory (user_id/avatar/filename)
+        file_url = f"{user_id}/avatar/{secure_name}"
+        return file_url, None
+    except Exception as e:
+        return None, f'Failed to save avatar: {str(e)}'
 

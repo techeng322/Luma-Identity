@@ -154,10 +154,10 @@ export function MessageInput({ chatId }: MessageInputProps) {
   }
 
   return (
-    <div className="border-t border-neutral-800/50 bg-neutral-900/30">
+    <div className="border-t border-gray-200 bg-white">
       {generatingDraft && drafts.length === 0 && content.trim() && (
         <div className="p-4">
-          <div className="flex items-center gap-3 text-cyan-400">
+          <div className="flex items-center gap-3 text-blue-600">
             <svg
               className="animate-spin h-5 w-5"
               xmlns="http://www.w3.org/2000/svg"

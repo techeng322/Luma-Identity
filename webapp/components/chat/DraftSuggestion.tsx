@@ -28,9 +28,9 @@ export function DraftSuggestion({
           {confidencePercent}% confidence
         </span>
       </div>
-      <p className="text-sm text-neutral-200 mb-2">{draft.draft_text}</p>
+      <p className="text-sm text-gray-900 mb-2">{draft.draft_text}</p>
       {draft.reasoning && (
-        <p className="text-xs text-neutral-500 mb-3 italic border-l-2 border-cyan-500/30 pl-2">{draft.reasoning}</p>
+        <p className="text-xs text-gray-600 mb-3 italic border-l-2 border-blue-500/30 pl-2">{draft.reasoning}</p>
       )}
       <div className="flex gap-2">
         <Button size="sm" variant="primary" onClick={onInsert}>
@@ -82,12 +82,12 @@ export function MultipleDraftSuggestions({
             >
               <div className="flex items-start justify-between mb-2">
                 <div className="flex-1">
-                  <p className="text-sm text-neutral-200 mb-1">{draft.draft_text}</p>
+                  <p className="text-sm text-gray-900 mb-1">{draft.draft_text}</p>
                   {draft.reasoning && (
-                    <p className="text-xs text-neutral-500 italic">{draft.reasoning}</p>
+                    <p className="text-xs text-gray-600 italic">{draft.reasoning}</p>
                   )}
                 </div>
-                <span className="text-xs text-neutral-400 ml-2">
+                <span className="text-xs text-gray-500 ml-2">
                   {confidencePercent}%
                 </span>
               </div>

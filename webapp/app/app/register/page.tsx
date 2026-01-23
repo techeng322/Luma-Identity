@@ -17,7 +17,7 @@ export default function RegisterPage() {
         <div className="max-w-7xl mx-auto w-full relative z-50">
           <Link href="/" className="hover:opacity-80 transition-opacity">
             <Image 
-              src="/logo_dark.svg" 
+              src="/logo_white.svg" 
               alt="Luma Identity" 
               width={150} 
               height={40} 

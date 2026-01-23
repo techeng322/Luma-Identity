@@ -38,7 +38,7 @@ export function ChatList() {
   return (
     <div className="h-full overflow-y-auto">
       {chats.length === 0 ? (
-        <div className="p-8 text-center text-neutral-400">
+        <div className="p-8 text-center text-gray-500">
           No chats yet. Start a conversation!
         </div>
       ) : (

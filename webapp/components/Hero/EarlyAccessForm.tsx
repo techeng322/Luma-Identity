@@ -19,9 +19,9 @@ export function EarlyAccessForm({ onClose }: EarlyAccessFormProps) {
     <FormModal onClose={onClose}>
       {isSuccess ? (
         <div className="text-center py-12">
-          <div className="text-5xl mb-6 text-cyan-400">✓</div>
-          <h2 className="text-3xl font-bold mb-3 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">Thank You!</h2>
-          <p className="text-neutral-400 text-lg">
+          <div className="text-5xl mb-6 text-blue-600">✓</div>
+          <h2 className="text-3xl font-bold mb-3 bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">Thank You!</h2>
+          <p className="text-gray-600 text-lg">
             We'll be in touch soon.
           </p>
         </div>

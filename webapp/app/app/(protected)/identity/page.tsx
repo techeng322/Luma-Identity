@@ -39,7 +39,7 @@ export default function IdentityPage() {
 
   if (!metrics) {
     return (
-      <div className="p-8 text-center text-neutral-400">
+      <div className="p-8 text-center text-gray-500">
         Failed to load identity metrics
       </div>
     )
@@ -52,7 +52,7 @@ export default function IdentityPage() {
           <h1 className="text-4xl font-bold gradient-text tracking-tight">
             Your Identity
           </h1>
-          <p className="text-neutral-400">
+          <p className="text-gray-600">
             Track your digital twin's learning progress and communication patterns
           </p>
         </div>

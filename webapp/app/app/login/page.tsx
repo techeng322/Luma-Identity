@@ -24,7 +24,7 @@ export default function LoginPage() {
   // Show loading spinner while checking authentication
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a]">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-white via-blue-50 to-blue-100">
         <LoadingSpinner size="lg" />
       </div>
     )
@@ -36,15 +36,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-blue-100 relative overflow-hidden">
       <AuthBackground />
       <Cursor />
       <ClickRipple />
-      <header className="h-20 px-6 bg-transparent relative z-50 flex items-center border-b border-neutral-800/50 backdrop-blur-sm">
+      <header className="h-20 px-6 bg-transparent relative z-50 flex items-center border-b border-gray-300 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto w-full relative z-50">
           <Link href="/" className="hover:opacity-80 transition-opacity">
             <Image 
-              src="/logo_dark.svg" 
+              src="/logo_white.svg" 
               alt="Luma Identity" 
               width={150} 
               height={40} 
@@ -60,7 +60,7 @@ export default function LoginPage() {
             <h1 className="text-4xl font-bold gradient-text">
               Welcome Back
             </h1>
-            <p className="text-neutral-400">
+            <p className="text-gray-600">
               Sign in to continue to Luma Identity
             </p>
           </div>

@@ -18,7 +18,7 @@ export default function ComingSoonPage() {
           <h1 className="text-5xl font-bold gradient-text tracking-tight">
             Coming Soon
           </h1>
-          <p className="text-neutral-400 text-lg leading-relaxed">
+          <p className="text-gray-600 text-lg leading-relaxed">
             Autonomy activation with Identity Token will be available soon.
           </p>
         </div>

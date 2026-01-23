@@ -5,11 +5,32 @@ export interface UpdateProfileData {
   display_name?: string
   phone_number?: string | null
   avatar?: string
+  avatarFile?: File
 }
 
 export async function updateProfile(
   data: UpdateProfileData
 ): Promise<User> {
+  // If avatarFile is provided, use FormData
+  if (data.avatarFile) {
+    const formData = new FormData()
+    if (data.display_name) {
+      formData.append('display_name', data.display_name)
+    }
+    if (data.phone_number !== undefined) {
+      formData.append('phone_number', data.phone_number || '')
+    }
+    formData.append('avatar', data.avatarFile)
+    
+    const { data: response } = await apiClient.patch<User>('/users/me', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+    return response
+  }
+  
+  // Otherwise, use regular JSON
   const { data: response } = await apiClient.patch<User>('/users/me', data)
   return response
 }

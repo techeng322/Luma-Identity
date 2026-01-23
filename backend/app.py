@@ -36,5 +36,12 @@ socketio.init_app(app, cors_allowed_origins=Config.CORS_ORIGINS)
 if __name__ == '__main__':
     import os
     port = int(os.getenv('PORT', 5000))
-    socketio.run(app, host='0.0.0.0', port=port, debug=True)
+    debug = os.getenv('FLASK_ENV') != 'production'
+    socketio.run(
+        app, 
+        host='0.0.0.0', 
+        port=port, 
+        debug=debug,
+        allow_unsafe_werkzeug=True  # Required for production with PM2
+    )
 
